@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Think 4 · Unit 3 — тренажёр перед тестом</title>
+<style>
+:root{
+  --bg:#f6f4ef; --card:#fff; --ink:#1d1d1f; --muted:#6b6b70; --line:#e4e0d6;
+  --accent:#e2462f; --accent2:#1f6feb; --ok:#1e9e5a; --okbg:#e7f6ed; --bad:#d23b3b; --badbg:#fdecec;
+  --rule:#fff8e6; --rulel:#f0c040;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:#1d1d1f;color:#fff;padding:22px 16px 18px}
+header .wrap{max-width:900px;margin:0 auto}
+header h1{margin:0;font-size:26px;letter-spacing:.3px}
+header h1 b{color:var(--accent)}
+header p{margin:6px 0 0;color:#c9c9cf;font-size:15px}
+.bar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.bar .wrap{max-width:900px;margin:0 auto;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tab{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 12px;font-size:14px;cursor:pointer;color:var(--ink)}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.score{margin-left:auto;font-size:14px;font-weight:600;white-space:nowrap}
+.prog{height:4px;background:var(--line)}
+.prog i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+main{max-width:900px;margin:0 auto;padding:18px 12px 60px}
+section{display:none}
+section.active{display:block}
+h2{font-size:22px;margin:6px 0 12px}
+h3{font-size:17px;margin:22px 0 8px}
+.rule{background:var(--rule);border-left:5px solid var(--rulel);border-radius:10px;padding:14px 16px;margin:10px 0 16px}
+.rule h4{margin:0 0 6px;font-size:16px}
+.rule ul{margin:6px 0;padding-left:20px}
+.rule li{margin:3px 0}
+.en{font-style:italic;color:#333}
+.ex{background:#fff;border:1px dashed #d8cfb4;border-radius:8px;padding:8px 10px;margin:8px 0;font-size:15px}
+.tip{background:#eef4ff;border-left:5px solid var(--accent2);border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px}
+table.t{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px;background:#fff}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.t th{background:#f2efe7}
+.task{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.task .ttl{font-weight:700;margin-bottom:4px}
+.task .sub{color:var(--muted);font-size:14px;margin-bottom:10px}
+.q{padding:10px 0;border-top:1px solid #f0ede5}
+.q:first-of-type{border-top:none}
+.qt{margin-bottom:8px}
+.n{display:inline-block;min-width:24px;height:24px;border-radius:12px;background:#f0ede5;text-align:center;font-size:13px;line-height:24px;margin-right:8px;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+button.o{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-size:15px;cursor:pointer;color:var(--ink);text-align:left}
+button.o:hover:not(:disabled){border-color:var(--accent2)}
+button.o.ok{background:var(--okbg);border-color:var(--ok);color:#0f5c33;font-weight:600}
+button.o.bad{background:var(--badbg);border-color:var(--bad);color:#8a1f1f;text-decoration:line-through}
+button.o:disabled{cursor:default}
+.exp{display:none;margin-top:8px;padding:8px 12px;border-radius:8px;font-size:14.5px;background:var(--badbg)}
+.exp.show{display:block}
+.exp.good{background:var(--okbg)}
+/* matching */
+.match{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
+.match .col{display:flex;flex-direction:column;gap:8px}
+.match button{width:100%}
+button.o.sel{border-color:var(--accent2);background:#eef4ff}
+.flash{animation:fl .5s}
+@keyframes fl{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* sorter */
+.sorter .card{font-size:20px;font-weight:700;text-align:center;padding:18px;border:2px dashed var(--line);border-radius:12px;margin-bottom:10px;background:#fffdf7}
+.sorter .bins{display:grid;gap:8px}
+.sorter .bin{border:1.5px solid var(--line);border-radius:10px;padding:8px;background:#fff;cursor:pointer;min-height:80px}
+.sorter .bin:hover{border-color:var(--accent2)}
+.sorter .bin .bh{font-weight:700;font-size:14px;margin-bottom:6px}
+.chip{display:inline-block;background:var(--okbg);border:1px solid #bfe6cf;border-radius:14px;padding:2px 9px;margin:2px;font-size:13px}
+/* builder */
+.bld .line{min-height:46px;border:2px dashed var(--line);border-radius:10px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;background:#fffdf7;margin-bottom:8px}
+.bld .pool{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tok{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;font-size:15px;cursor:pointer}
+.tok:hover{border-color:var(--accent2)}
+.act{border:none;border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer;margin-right:6px}
+.act.go{background:var(--accent2);color:#fff}
+.act.rs{background:#eee}
+.next{display:block;margin:24px auto 0;background:var(--accent);color:#fff;border:none;border-radius:24px;padding:10px 22px;font-size:16px;cursor:pointer}
+.final{text-align:center;font-size:18px;padding:16px;border-radius:12px;background:#fff;border:1px solid var(--line);margin-top:16px}
+footer{max-width:900px;margin:0 auto;padding:0 12px 40px;color:var(--muted);font-size:13px}
+@media (max-width:620px){.match{grid-template-columns:1fr}.score{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>THINK 4 · <b>Unit 3</b> — подготовка к тесту</h1>
+  <p>Повторяем лексику и грамматику юнита. Сначала читай правило, потом выполняй задания — после каждого ответа появится объяснение. Ошибиться не страшно: можно пробовать снова, но баллы засчитываются только с первой попытки.</p>
+</div></header>
+
+<div class="bar"><div class="wrap" id="tabs"></div><div class="prog"><i id="progbar"></i></div></div>
+
+<main>
+
+<!-- ===== 1. VOCABULARY: costumes ===== -->
+<section id="s1">
+<h2>1. Vocabulary: fancy dress (костюмы)</h2>
+<div class="rule">
+  <h4>Что нужно знать</h4>
+  <ul>
+    <li><b>a fancy dress party</b> (BrE) — костюмированная вечеринка; <b>a costume</b> — костюм персонажа</li>
+    <li><b>dress up as</b> + персонаж — нарядиться кем-то: <span class="en">She dressed up as a pirate.</span> (не <s>dressed up like a pirate</s>)</li>
+    <li>Предметы: <b>a wig</b> (парик), <b>a mask</b> (маска), <b>a helmet</b> (шлем), <b>an apron</b> (фартук), <b>a dressing gown</b> (халат), <b>a snorkel</b> (трубка для плавания)</li>
+  </ul>
+  <div class="tip">⚠️ Обрати внимание на артикль: <b>an</b> apron (начинается с гласного звука), но <b>a</b> helmet, <b>a</b> wig. И <b>dressing gown</b> — два слова.</div>
+</div>
+<div class="task" id="t1a"><div class="ttl">A. Соедини предмет и описание</div><div class="sub">Нажми слово слева, потом подходящее описание справа.</div></div>
+<div class="task" id="t1b"><div class="ttl">B. Правильное написание и употребление</div><div class="sub">Выбери правильный вариант.</div></div>
+</section>
+
+<!-- ===== 2. VOCABULARY: upbringing ===== -->
+<section id="s2">
+<h2>2. Vocabulary: bringing up children (воспитание)</h2>
+<div class="rule">
+  <h4>Фразы юнита</h4>
+  <table class="t">
+    <tr><th>Фраза</th><th>Значение</th><th>Пример</th></tr>
+    <tr><td><b>bring up</b> (brought – brought)</td><td>воспитывать (ребёнка)</td><td class="en">She was brought up by her grandparents.</td></tr>
+    <tr><td><b>grow up</b> (grew – grown)</td><td>взрослеть, вырастать</td><td class="en">I grew up in a small town.</td></tr>
+    <tr><td><b>do well</b> (at school)</td><td>успешно учиться / добиться успеха</td><td class="en">He did really well in his exams.</td></tr>
+    <tr><td><b>get ahead</b> (in life)</td><td>преуспеть, продвинуться в жизни</td><td class="en">You need a good education to get ahead.</td></tr>
+    <tr><td><b>strict</b> parents</td><td>строгие родители</td><td class="en">My dad is strict about bedtime.</td></tr>
+    <tr><td><b>soft</b> parents</td><td>мягкие, всё разрешают</td><td class="en">Her mum is too soft with her.</td></tr>
+    <tr><td><b>well-behaved</b></td><td>хорошо воспитанный, послушный</td><td class="en">The children were very well-behaved.</td></tr>
+    <tr><td><b>settle down</b></td><td>успокоиться (о классе, детях)</td><td class="en">It took the class ages to settle down.</td></tr>
+  </table>
+  <div class="tip">⚠️ Типичная ошибка: <s>He was grown up by his aunt</s>. «Его вырастила тётя» = <b>He was brought up</b> by his aunt. <b>Grow up</b> — это то, что ребёнок делает сам, у этого глагола нет пассива. И ещё: <b>do well</b>, а не <s>do good</s>.</div>
+</div>
+<div class="task" id="t2a"><div class="ttl">A. Фраза → значение</div><div class="sub">Нажми фразу слева, потом её английское определение справа.</div></div>
+<div class="task" id="t2b"><div class="ttl">B. Верно или ошибка?</div><div class="sub">Реши, правильно ли употреблена фраза в предложении.</div></div>
+</section>
+
+<!-- ===== 3. QUANTIFIERS ===== -->
+<section id="s3">
+<h2>3. Grammar: quantifiers (слова-количества)</h2>
+<div class="rule">
+  <h4>С какими существительными?</h4>
+  <table class="t">
+    <tr><th>+ исчисляемые (people, costumes)</th><th>+ неисчисляемые (money, time, food)</th><th>+ и те, и другие</th></tr>
+    <tr><td>many, not many, a few, few, quite a few, the vast majority of</td><td>much, not much, a little, little, a good / great deal of</td><td>a lot of, lots of, most, hardly any, none of, all, some</td></tr>
+  </table>
+  <ul>
+    <li><b>a few</b> = несколько (немного, но есть) · <b>quite a few</b> = довольно много · <b>few</b> = мало (почти нет)</li>
+    <li><b>a good deal of</b> = много, только с неисчисляемыми: <span class="en">a good deal of time / money</span></li>
+    <li><b>hardly any</b> = почти нет. В нём уже есть отрицание, поэтому <b>not</b> не нужно: <span class="en">I've got hardly any time.</span> (не <s>I haven't got hardly any time</s>)</li>
+  </ul>
+  <h4>Когда нужно <u>of</u>?</h4>
+  <ul>
+    <li>Люди/вещи <b>вообще</b> → без of: <span class="en">Most people like parties.</span></li>
+    <li><b>Конкретная группа</b> (the, my, these, them) → с of: <span class="en">Most <b>of my</b> friends like parties.</span></li>
+    <li><b>None</b> перед существительным — всегда с of: <span class="en">None of my cousins came.</span> (но: <span class="en">No cousins came.</span>)</li>
+  </ul>
+  <div class="ex">Пример в духе теста: <span class="en">There were quite a few witches at the party, and most of the masks were brilliant.</span> → <i>witches</i> исчисляемое → <b>quite a few</b>; конкретные маски (<i>the</i> masks) → <b>most of</b>.</div>
+</div>
+<div class="task" id="t3a"><div class="ttl">A. Разложи по корзинам</div><div class="sub">С какими существительными употребляется это слово? Нажми на нужную корзину.</div></div>
+<div class="task" id="t3b"><div class="ttl">B. Найди правильное предложение</div><div class="sub">В каждой паре одно предложение с ошибкой.</div></div>
+</section>
+
+<!-- ===== 4. SO / SUCH ===== -->
+<section id="s4">
+<h2>4. Grammar: so и such</h2>
+<div class="rule">
+  <h4>Формула</h4>
+  <table class="t">
+    <tr><th>SO + …</th><th>SUCH + …</th></tr>
+    <tr><td>прилагательное / наречие<br><span class="en">so funny, so quickly</span></td><td>(прил.) + сущ. во мн. ч. или неисчисляемое<br><span class="en">such generous parents, such bad weather</span></td></tr>
+    <tr><td>many / much / few / little (+ сущ.)<br><span class="en">so many people, so much noise</span></td><td><b>a / an</b> + (прил.) + сущ. в ед. ч.<br><span class="en">such <b>an</b> interesting film, such <b>a</b> mess</span></td></tr>
+  </table>
+  <ul>
+    <li>Артикль стоит <b>после</b> such: <span class="en">such a good idea</span> (не <s>a such good idea</s>, не <s>so a good idea</s>).</li>
+    <li><b>so / such … (that)</b> + результат: <span class="en">It was so cold (that) the lake froze.</span></li>
+    <li>Перефразирование: <span class="en">The book is so boring.</span> ⇄ <span class="en">It's such a boring book.</span></li>
+  </ul>
+  <div class="tip">⚠️ Ловушка: <b>weather, advice, food, news, homework</b> — неисчисляемые, поэтому <span class="en">such <b>bad weather</b></span>, без <s>a</s>! А <b>such a lot of</b> = so many / so much: <span class="en">such a lot of homework</span>.</div>
+</div>
+<div class="task" id="t4a"><div class="ttl">A. So, such или such a/an?</div><div class="sub">Куда отправить эту фразу? Нажми на нужную корзину.</div></div>
+<div class="task" id="t4b"><div class="ttl">B. Выбери предложение с тем же смыслом</div><div class="sub">Подумай, что стоит после so/such: прилагательное или существительное?</div></div>
+</section>
+
+<!-- ===== 5. EMPHATIC DO ===== -->
+<section id="s5">
+<h2>5. Grammar: эмфатическое do / does / did</h2>
+<div class="rule">
+  <h4>Как образуется</h4>
+  <ul>
+    <li>Present Simple: <b>do / does + глагол без окончаний</b>: <span class="en">She <b>does like</b> you.</span> (не <s>does likes</s>)</li>
+    <li>Past Simple: <b>did + глагол в 1-й форме</b>: <span class="en">I <b>did enjoy</b> the film.</span> (не <s>did enjoyed</s>)</li>
+    <li>В устной речи <b>do / does / did</b> произносится с ударением.</li>
+  </ul>
+  <h4>Зачем</h4>
+  <ul>
+    <li><b>Контраст</b> (часто с <i>but / although</i>): <span class="en">The hotel was old, but we <b>did</b> have a great time.</span></li>
+    <li><b>Настаиваем</b>, что это правда: <span class="en">I <b>did</b> lock the door — I'm sure!</span></li>
+    <li><b>Сильное чувство</b>: <span class="en">I <b>do</b> love this song!</span></li>
+    <li><b>Эмфатическое согласие</b>: <span class="en">— Lena works hard. — Yes, she <b>does</b> work hard.</span></li>
+  </ul>
+  <div class="tip">⚠️ С глаголом <b>be</b> do не используется (<s>she does be nice</s>). Чтобы эмоционально согласиться, используем so / such: <span class="en">— The film was scary. — Yes, it was <b>so</b> scary! / It was <b>such</b> a scary film!</span></div>
+</div>
+<div class="task" id="t5a"><div class="ttl">A. Где правильная форма?</div><div class="sub">Следи за формой глагола после do / does / did.</div></div>
+<div class="task" id="t5b"><div class="ttl">B. Согласись эмоционально</div><div class="sub">Выбери лучший ответ на реплику.</div></div>
+</section>
+
+<!-- ===== 6. TOO / ENOUGH ===== -->
+<section id="s6">
+<h2>6. Grammar: too и enough</h2>
+<div class="rule">
+  <h4>Порядок слов</h4>
+  <table class="t">
+    <tr><th>TOO = слишком (это плохо)</th><th>ENOUGH = достаточно</th></tr>
+    <tr><td><b>too + прил.</b>: <span class="en">too expensive</span></td><td><b>прил. + enough</b>: <span class="en">warm enough</span></td></tr>
+    <tr><td><b>too many</b> + исчисл.: <span class="en">too many tourists</span><br><b>too much</b> + неисч.: <span class="en">too much sugar</span></td><td><b>enough + сущ.</b>: <span class="en">enough chairs, enough time</span></td></tr>
+    <tr><td><span class="en">too tired <b>to go</b> out</span></td><td><span class="en">not old enough <b>to drive</b></span></td></tr>
+  </table>
+  <div class="tip">⚠️ Запомни: enough стоит <b>после</b> прилагательного, но <b>перед</b> существительным. <span class="en">big enough</span>, но <span class="en">enough money</span>. А <b>too</b> всегда значит «чересчур», а не просто «очень»: <span class="en">This cake is very good</span> (не <s>too good</s>, если хочешь похвалить).</div>
+</div>
+<div class="task" id="t6a"><div class="ttl">A. Собери предложение</div><div class="sub">Нажимай на слова по порядку. Нажми на слово в строке, чтобы вернуть его обратно.</div></div>
+<div class="task" id="t6b"><div class="ttl">B. Too much или too many?</div><div class="sub">Сначала реши: исчисляемое или неисчисляемое?</div></div>
+</section>
+
+<!-- ===== 7. MIX ===== -->
+<section id="s7">
+<h2>7. Финальная проверка: всё вместе</h2>
+<p>12 вопросов по всему юниту, в перемешанном порядке. Это хорошая генеральная репетиция перед тестом.</p>
+<div class="task" id="t7"><div class="ttl">Mixed quiz</div><div class="sub">Выбери правильный вариант.</div></div>
+<div class="final" id="final"></div>
+</section>
+
+</main>
+
+<footer>Тренажёр составлен по материалу <i>Think 2nd edition, Level 4, Unit 3</i> (Cambridge University Press). Правила сверены с British Council LearnEnglish (B1–B2 Grammar) и блогом Cambridge Dictionary «About Words».</footer>
+
+<script>
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const S={total:0,correct:0,done:new Set()};
+function reg(){S.total++;}
+function mark(id,ok){if(S.done.has(id))return;S.done.add(id);if(ok)S.correct++;upd();}
+function upd(){
+  $('#score').textContent=`Баллы: ${S.correct} / ${S.total} · выполнено ${S.done.size}`;
+  $('#progbar').style.width=(S.done.size/S.total*100)+'%';
+  const f=$('#final');
+  if(S.done.size===S.total){
+    const p=Math.round(S.correct/S.total*100);
+    const msg=p>=85?'🏆 Отлично! Ты готов(а) к тесту.':p>=65?'👍 Хорошо! Перечитай правила в разделах, где были ошибки.':'📚 Стоит ещё раз пройти правила и задания — нажми «Начать заново».';
+    f.innerHTML=`Итог: <b>${S.correct} из ${S.total}</b> с первой попытки (${p}%).<br>${msg}<br><br><button class="act rs" onclick="location.reload()">Начать заново</button>`;
+  } else f.innerHTML=`Выполнено заданий: ${S.done.size} из ${S.total}. Итог появится, когда всё будет пройдено.`;
+}
+
+/* ---------- multiple choice: correct answer = index a (default 0) ---------- */
+function MC(target,items,pfx,fixed){
+  const box=$(target);
+  items.forEach((it,i)=>{
+    const id=pfx+i;reg();
+    const q=el('div','q');q.append(el('div','qt',`<span class="n">${i+1}</span>${it.q}`));
+    const opts=el('div','opts');const exp=el('div','exp');
+    const a=it.a??0;let wrong=false,solved=false;
+    const order=fixed?it.o.map((_,k)=>k):shuffle(it.o.map((_,k)=>k));
+    order.forEach(k=>{
+      const b=el('button','o',it.o[k]);
+      b.onclick=()=>{
+        if(solved)return;
+        if(k===a){solved=true;b.classList.add('ok');mark(id,!wrong);
+          exp.className='exp show good';exp.innerHTML='✅ '+it.e;
+          opts.querySelectorAll('button').forEach(x=>x.disabled=true);}
+        else{wrong=true;b.classList.add('bad');b.disabled=true;
+          exp.className='exp show';exp.innerHTML='❌ '+(it.h||'Подумай ещё раз и перечитай правило выше.');}
+      };
+      opts.append(b);
+    });
+    q.append(opts,exp);box.append(q);
+  });
+}
+
+/* ---------- matching ---------- */
+function Match(target,pairs,pfx){
+  const box=$(target);const g=el('div','match');const L=el('div','col'),R=el('div','col');
+  const fb=el('div','exp');let sel=null;const wrong={};
+  pairs.forEach((p,i)=>{reg();
+    const b=el('button','o',p.l);b.dataset.i=i;
+    b.onclick=()=>{if(b.disabled)return;L.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=i;};
+    L.append(b);});
+  shuffle(pairs.map((_,i)=>i)).forEach(i=>{
+    const b=el('button','o',pairs[i].r);
+    b.onclick=()=>{
+      if(sel===null||b.disabled){fb.className='exp show';fb.innerHTML='👈 Сначала выбери слово слева.';return;}
+      const lb=L.querySelector(`[data-i="${sel}"]`);
+      if(sel===i){lb.classList.remove('sel');lb.classList.add('ok');lb.disabled=true;b.classList.add('ok');b.disabled=true;
+        mark(pfx+i,!wrong[i]);fb.className='exp show good';fb.innerHTML='✅ '+pairs[i].e;sel=null;}
+      else{wrong[sel]=true;b.classList.add('flash');setTimeout(()=>b.classList.remove('flash'),500);
+        fb.className='exp show';fb.innerHTML=`❌ «${pairs[sel].l}» сюда не подходит. ${pairs[sel].h||''}`;}
+    };
+    R.append(b);});
+  g.append(L,R);box.append(g,fb);
+}
+
+/* ---------- sorter ---------- */
+function Sorter(target,bins,cards,pfx){
+  const box=$(target);const w=el('div','sorter');
+  const card=el('div','card');const bwrap=el('div','bins');bwrap.style.gridTemplateColumns=`repeat(${bins.length},1fr)`;
+  const fb=el('div','exp');const nxt=el('button','act go','Дальше →');nxt.style.display='none';nxt.style.marginTop='8px';
+  const deck=shuffle(cards.map((c,i)=>({...c,i})));deck.forEach(()=>reg());
+  let k=0,wrong=false,lock=false;const binEls=[];
+  bins.forEach((b,bi)=>{const d=el('div','bin',`<div class="bh">${b}</div>`);
+    d.onclick=()=>{if(lock||k>=deck.length)return;const c=deck[k];
+      if(c.b===bi){lock=true;mark(pfx+c.i,!wrong);d.append(el('span','chip',c.t));
+        fb.className='exp show good';fb.innerHTML='✅ '+c.e;nxt.style.display=k<deck.length-1?'inline-block':'none';
+        if(k===deck.length-1){card.textContent='🎉 Все карточки разложены!';k++;}}
+      else{wrong=true;fb.className='exp show';fb.innerHTML='❌ Не сюда. '+(c.h||'Проверь по таблице правил.');d.classList.add('flash');setTimeout(()=>d.classList.remove('flash'),500);}};
+    binEls.push(d);bwrap.append(d);});
+  nxt.onclick=()=>{k++;wrong=false;lock=false;fb.className='exp';nxt.style.display='none';show();};
+  function show(){card.innerHTML=`${deck[k].t} <div style="font-size:13px;color:#888;font-weight:400">карточка ${k+1} из ${deck.length}</div>`;}
+  show();w.append(card,bwrap,fb,nxt);box.append(w);
+}
+
+/* ---------- sentence builder ---------- */
+function Builder(target,items,pfx){
+  const box=$(target);
+  items.forEach((it,i)=>{reg();const id=pfx+i;
+    const q=el('div','q bld');q.append(el('div','qt',`<span class="n">${i+1}</span>${it.ru}`));
+    const line=el('div','line'),pool=el('div','pool');const exp=el('div','exp');
+    const ctr=el('div');const go=el('button','act go','Проверить'),rs=el('button','act rs','Сброс');
+    let tried=false,done=false;
+    const toks=it.s.split(' ');
+    function render(){pool.innerHTML='';line.innerHTML='';
+      shuffle(toks.map((t,j)=>j)).forEach(j=>{const b=el('button','tok',toks[j]);b.dataset.j=j;
+        b.onclick=()=>{if(done)return;(b.parentNode===pool?line:pool).append(b);};pool.append(b);});}
+    render();
+    go.onclick=()=>{if(done)return;const ans=[...line.children].map(b=>b.textContent).join(' ');
+      if(pool.children.length){exp.className='exp show';exp.innerHTML='👉 Используй все слова.';return;}
+      if(ans===it.s){done=true;mark(id,!tried);exp.className='exp show good';exp.innerHTML=`✅ <b>${it.s}</b><br>${it.e}`;}
+      else{tried=true;exp.className='exp show';exp.innerHTML='❌ Порядок неверный. '+it.h;}};
+    rs.onclick=()=>{if(done)return;render();exp.className='exp';};
+    ctr.append(go,rs);q.append(line,pool,ctr,exp);box.append(q);});
+}
+
+/* ================= DATA ================= */
+// 1A
+Match('#t1a',[
+ {l:`apron`,r:`A cook wears it to keep their clothes clean.`,e:`<b>an apron</b> — фартук. Обрати внимание на артикль <b>an</b>.`},
+ {l:`snorkel`,r:`A tube that helps you breathe when your face is under water.`,e:`<b>a snorkel</b> — трубка для подводного плавания.`},
+ {l:`wig`,r:`False hair that you put on your head.`,e:`<b>a wig</b> — парик.`},
+ {l:`helmet`,r:`A hard hat that protects your head — knights and cyclists wear one.`,e:`<b>a helmet</b> — шлем.`},
+ {l:`mask`,r:`It covers your face so nobody knows who you are.`,e:`<b>a mask</b> — маска.`},
+ {l:`dressing gown`,r:`A long, soft coat you wear at home after a bath or over pyjamas.`,e:`<b>a dressing gown</b> — халат (два слова!).`}
+],'v1a');
+// 1B
+MC('#t1b',[
+ {q:`Какое написание правильное?`,o:[`snorkel`,`snorkle`,`snorkell`],e:`Пишется <b>snorkel</b> — на конце <b>-el</b>, как в слове <i>travel</i>.`,h:`Подсказка: окончание как в слове <i>hotel</i>.`},
+ {q:`Какое написание правильное?`,o:[`dressing gown`,`dressing-gawn`,`dresing gown`],e:`<b>dressing gown</b>: в <i>dressing</i> двойное <b>ss</b>, <i>gown</i> пишется через <b>ow</b>.`},
+ {q:`I'm going to dress up ___ a zombie for Halloween.`,o:[`as`,`like`,`to`],e:`<b>dress up as</b> + персонаж: <i>dress up as a zombie / pirate / superhero</i>.`,h:`Нужен предлог со значением «в роли, в качестве».`},
+ {q:`What is a <i>fancy dress party</i> (BrE)?`,o:[`a party where people wear costumes`,`a party where everyone wears expensive clothes`,`a party in a fashion shop`],e:`В британском английском <b>fancy dress</b> = костюмы персонажей. Это не «нарядное платье»!`,h:`Это «ложный друг»: fancy здесь не значит «модный».`},
+ {q:`Choose the correct article: The chef put on ___ apron.`,o:[`an`,`a`,`—`],e:`<b>an apron</b>: перед гласным звуком ставим <b>an</b>.`}
+],'v1b');
+// 2A
+Match('#t2a',[
+ {l:`bring up`,r:`to look after a child and teach them how to behave`,e:`<b>bring up</b> — воспитывать. <i>She was well brought up.</i>`},
+ {l:`grow up`,r:`to change from a child into an adult`,e:`<b>grow up</b> — взрослеть.`},
+ {l:`do well`,r:`to be successful, e.g. at school or in exams`,e:`<b>do well</b> — успешно учиться / справиться.`},
+ {l:`get ahead`,r:`to be successful in your life or career`,e:`<b>get ahead (in life)</b> — преуспеть, продвинуться.`},
+ {l:`strict`,r:`having a lot of rules that children must obey`,e:`<b>strict</b> — строгий.`},
+ {l:`soft`,r:`not strict; letting children do what they want`,e:`<b>soft</b> — мягкий, снисходительный. Противоположность strict.`},
+ {l:`well-behaved`,r:`polite and doing what you are told`,e:`<b>well-behaved</b> — воспитанный, послушный.`},
+ {l:`settle down`,r:`to become calm and quiet`,e:`<b>settle down</b> — успокоиться. <i>The class finally settled down.</i>`}
+],'v2a');
+// 2B
+MC('#t2b',[
+ {q:`<span class="en">He was grown up by his aunt.</span>`,o:[`✓ Верно`,`✗ Ошибка`],a:1,e:`Ошибка! У <b>grow up</b> нет пассива. Правильно: <i>He was <b>brought up</b> by his aunt.</i>`},
+ {q:`<span class="en">Children grow up so fast these days!</span>`,o:[`✓ Верно`,`✗ Ошибка`],a:0,e:`Верно: <b>grow up</b> — ребёнок взрослеет сам.`},
+ {q:`<span class="en">Katya did very good in her exams.</span>`,o:[`✓ Верно`,`✗ Ошибка`],a:1,e:`Ошибка: нужно наречие — <i>did very <b>well</b></i>. <b>Good</b> — прилагательное.`},
+ {q:`<span class="en">My parents are really strict — I can stay out as late as I like.</span>`,o:[`✓ Верно`,`✗ Ошибка`],a:1,e:`Ошибка по смыслу: если можно гулять сколько хочешь, родители <b>soft</b>, а не strict.`},
+ {q:`<span class="en">If you want to get ahead in life, you need to work hard.</span>`,o:[`✓ Верно`,`✗ Ошибка`],a:0,e:`Верно: <b>get ahead in life</b> — преуспеть в жизни.`},
+ {q:`<span class="en">The kids were so well-behaved that the teacher gave them a prize.</span>`,o:[`✓ Верно`,`✗ Ошибка`],a:0,e:`Верно: <b>well-behaved</b> + so … that (результат).`}
+],'v2b',true);
+// 3A
+Sorter('#t3a',[`+ исчисляемые<br><small>(people, costumes)</small>`,`+ неисчисляемые<br><small>(money, time)</small>`,`+ оба типа`],[
+ {t:`a few`,b:0,e:`<i>a few costumes</i> — только с исчисляемыми.`},
+ {t:`many`,b:0,e:`<i>many people</i> — исчисляемые.`},
+ {t:`the vast majority of`,b:0,e:`<i>the vast majority of my friends</i> — говорим о группе людей/предметов, т. е. об исчисляемых.`},
+ {t:`a good deal of`,b:1,e:`<i>a good deal of money / time / food</i> — только с неисчисляемыми.`,h:`Подумай: можно ли сказать <i>a good deal of people</i>? Нет — так не говорят.`},
+ {t:`much`,b:1,e:`<i>much free time</i> — неисчисляемые.`},
+ {t:`a little`,b:1,e:`<i>a little money</i> — неисчисляемые (для исчисляемых нужно <i>a few</i>).`},
+ {t:`hardly any`,b:2,e:`<i>hardly any friends</i> / <i>hardly any time</i> — с обоими типами.`},
+ {t:`most`,b:2,e:`<i>most people</i> / <i>most food</i> — с обоими типами.`},
+ {t:`a lot of`,b:2,e:`<i>a lot of pirates</i> / <i>a lot of fun</i> — с обоими типами.`},
+ {t:`none of`,b:2,e:`<i>none of my relatives</i> / <i>none of the money</i> — с обоими типами.`}
+],'g3a');
+// 3B
+MC('#t3b',[
+ {q:`Какое предложение правильное?`,o:[`Most people enjoy parties.`,`Most of people enjoy parties.`],e:`Люди <b>вообще</b> → без <i>of</i>: <b>most people</b>. <i>Most of</i> нужен только перед the/my/these: <i>most of my classmates</i>.`},
+ {q:`Какое предложение правильное?`,o:[`None of my cousins came to the party.`,`None my cousins came to the party.`],e:`<b>None</b> перед существительным всегда с <b>of</b>: <i>none of my cousins</i>.`},
+ {q:`Какое предложение правильное?`,o:[`I've got hardly any homework today.`,`I haven't got hardly any homework today.`],e:`<b>Hardly any</b> уже отрицательное — двойное отрицание (<s>haven't … hardly</s>) недопустимо.`},
+ {q:`Какое предложение правильное?`,o:[`Not many of my friends like horror films.`,`Not much of my friends like horror films.`],e:`<i>friends</i> — исчисляемое → <b>not many</b>. <i>Not much</i> — для неисчисляемых.`},
+ {q:`Какое предложение правильное?`,o:[`She spent a good deal of time on her costume.`,`She spent a good deal of hours on her costume.`],e:`<b>a good deal of</b> + неисчисляемое (<i>time</i>). С <i>hours</i> нужно <i>a lot of / many</i>.`},
+ {q:`Какое предложение правильное?`,o:[`There were quite a few pirates at the party.`,`There were quite a little pirates at the party.`],e:`<b>quite a few</b> + исчисляемые = довольно много.`}
+],'g3b');
+// 4A
+Sorter('#t4a',[`SO`,`SUCH`,`SUCH A / AN`],[
+ {t:`___ boring`,b:0,e:`Одно прилагательное → <b>so</b> boring.`},
+ {t:`___ many children`,b:0,e:`<b>so</b> + many/much/few/little: <i>so many children</i>.`,h:`Перед many/much всегда so.`},
+ {t:`___ little time`,b:0,e:`<b>so little time</b> — so + little.`},
+ {t:`___ quickly`,b:0,e:`Наречие → <b>so</b> quickly.`},
+ {t:`___ kind people`,b:1,e:`Прил. + сущ. во мн. ч. → <b>such</b> kind people.`},
+ {t:`___ awful weather`,b:1,e:`<i>weather</i> неисчисляемое → <b>such</b> awful weather, без артикля!`,h:`Можно ли сказать <i>a weather</i>?`},
+ {t:`___ good advice`,b:1,e:`<i>advice</i> неисчисляемое → <b>such</b> good advice.`,h:`<i>advice</i> — исчисляемое или нет?`},
+ {t:`___ honest boy`,b:2,e:`Ед. ч., <i>honest</i> начинается с гласного звука [ˈɒnɪst] → <b>such an</b> honest boy.`},
+ {t:`___ lot of noise`,b:2,e:`Устойчивое выражение <b>such a lot of</b> (= so much / so many).`},
+ {t:`___ delicious cake`,b:2,e:`Исчисляемое в ед. ч. → <b>such a</b> delicious cake.`}
+],'g4a');
+// 4B
+MC('#t4b',[
+ {q:`<span class="en">The film was so long that I fell asleep.</span>`,o:[`It was such a long film that I fell asleep.`,`It was such long film that I fell asleep.`,`It was so a long film that I fell asleep.`],e:`<i>film</i> — исчисляемое в ед. ч. → <b>such a</b> + прил. + сущ.`},
+ {q:`<span class="en">Her parents are so generous.</span>`,o:[`She has such generous parents.`,`She has such a generous parents.`,`She has so generous parents.`],e:`<i>parents</i> — мн. ч. → <b>such</b> без артикля.`},
+ {q:`<span class="en">It was such terrible food that nobody ate it.</span>`,o:[`The food was so terrible that nobody ate it.`,`The food was such terrible that nobody ate it.`,`The food was so a terrible that nobody ate it.`],e:`После <i>was</i> осталось одно прилагательное → <b>so</b> terrible.`},
+ {q:`<span class="en">This puzzle is so easy!</span>`,o:[`This is such an easy puzzle!`,`This is such a easy puzzle!`,`This is so easy puzzle!`],e:`<i>easy</i> начинается с гласного звука → <b>such an</b> easy puzzle.`},
+ {q:`<span class="en">There were so many people that we couldn't get in.</span>`,o:[`There were such a lot of people that we couldn't get in.`,`There were such many people that we couldn't get in.`,`There were so a lot of people that we couldn't get in.`],e:`<b>so many = such a lot of</b>. Сочетание <s>such many</s> невозможно.`}
+],'g4b');
+// 5A
+MC('#t5a',[
+ {q:`Какое предложение правильное?`,o:[`She does like her new school.`,`She does likes her new school.`,`She do like her new school.`],e:`<b>does + глагол без -s</b>: окончание уже «забрал» does.`},
+ {q:`Какое предложение правильное?`,o:[`We did enjoy the concert.`,`We did enjoyed the concert.`,`We do enjoyed the concert.`],e:`<b>did + 1-я форма</b>: прошедшее время уже показывает did.`},
+ {q:`Какое предложение правильное?`,o:[`I know you don't believe me, but I did tidy my room!`,`I know you don't believe me, but I did tidied my room!`,`I know you don't believe me, but I was tidy my room!`],e:`Настаиваем, что это правда: <b>did tidy</b>.`},
+ {q:`Какое предложение правильное?`,o:[`Max isn't very sporty, but he does go swimming every week.`,`Max isn't very sporty, but he do go swimming every week.`,`Max isn't very sporty, but he does goes swimming every week.`],e:`Контраст после <i>but</i>; he → <b>does</b> + <i>go</i>.`},
+ {q:`Какое предложение правильное?`,o:[`This new teacher is so nice!`,`This new teacher does be nice!`,`This new teacher does is nice!`],e:`С глаголом <b>be</b> эмфатическое do не используется — усиливаем через <b>so</b> (или ударением на <i>IS</i>).`}
+],'g5a');
+// 5B
+MC('#t5b',[
+ {q:`<span class="en">— Tom works really hard.</span>`,o:[`Yes, he does work hard.`,`Yes, he does works hard.`,`Yes, he is so work hard.`],e:`Лексический глагол → <b>does + work</b>.`},
+ {q:`<span class="en">— That was a scary film.</span>`,o:[`Yes, it was such a scary film!`,`Yes, it did be scary!`,`Yes, it was so scary film!`],e:`Глагол be → <b>such a</b> + прил. + сущ. (или <i>it was so scary</i>).`},
+ {q:`<span class="en">— Your sister is talented.</span>`,o:[`Yes, she's so talented.`,`Yes, she does talented.`,`Yes, she's such talented.`],e:`be + прил. → <b>so talented</b>. После such нужно существительное.`},
+ {q:`<span class="en">— You liked the party, didn't you?</span>`,o:[`Yes, I did like it!`,`Yes, I did liked it!`,`Yes, I was like it!`],e:`Прошедшее время → <b>did + like</b>.`},
+ {q:`<span class="en">— You want to win the competition, don't you?</span>`,o:[`Yes, I do want to win it!`,`Yes, I does want to win it!`,`Yes, I do wanted to win it!`],e:`I → <b>do + want</b>.`}
+],'g5b');
+// 6A
+Builder('#t6a',[
+ {ru:`Вода недостаточно тёплая, чтобы купаться.`,s:`The water isn't warm enough to swim in.`,e:`прил. + <b>enough</b> + to V.`,h:`Где стоит enough относительно прилагательного?`},
+ {ru:`В городе слишком много туристов.`,s:`There are too many tourists in the city.`,e:`<b>too many</b> + исчисляемое во мн. ч.`,h:`tourists — исчисляемое.`},
+ {ru:`Ты положил слишком много сахара в мой чай.`,s:`You put too much sugar in my tea.`,e:`<b>too much</b> + неисчисляемое.`,h:`sugar — неисчисляемое.`},
+ {ru:`Она достаточно взрослая, чтобы путешествовать одна.`,s:`She's old enough to travel alone.`,e:`<b>old enough to</b> + глагол.`,h:`enough идёт после прилагательного.`},
+ {ru:`У нас не хватает стульев.`,s:`We haven't got enough chairs.`,e:`<b>enough</b> + существительное — enough стоит <b>перед</b> существительным.`,h:`С существительным enough стоит перед ним.`},
+ {ru:`Я слишком устал, чтобы куда-то идти.`,s:`I was too tired to go out.`,e:`<b>too</b> + прил. + to V.`,h:`too стоит перед прилагательным.`}
+],'g6a');
+// 6B
+MC('#t6b',[
+ {q:`There's ___ noise in here — I can't concentrate.`,o:[`too much`,`too many`],e:`<i>noise</i> — неисчисляемое → <b>too much</b>.`},
+ {q:`We've got ___ tests this week!`,o:[`too many`,`too much`],e:`<i>tests</i> — исчисляемое → <b>too many</b>.`},
+ {q:`The teacher gave us ___ homework.`,o:[`too much`,`too many`],e:`<i>homework</i> — неисчисляемое → <b>too much</b>.`},
+ {q:`You've made ___ mistakes in this essay.`,o:[`too many`,`too much`],e:`<i>mistakes</i> — исчисляемое → <b>too many</b>.`},
+ {q:`This jacket isn't ___ for winter.`,o:[`warm enough`,`enough warm`,`too warm`],e:`прил. + <b>enough</b>. <i>Too warm</i> не подходит по смыслу: зимой куртка не может быть «слишком тёплой» в плохом смысле.`}
+],'g6b');
+// 7 MIX
+MC('#t7',shuffle([
+ {q:`There were ___ people at the party that we couldn't dance.`,o:[`so many`,`such many`,`so much`],e:`<b>so many</b> + исчисляемое.`},
+ {q:`___ of my classmates have got a smartphone.`,o:[`The vast majority`,`Much`,`Hardly`],e:`<b>The vast majority of</b> + конкретная группа людей.`},
+ {q:`I ___ tell you about the test — you just forgot!`,o:[`did`,`do`,`was`],e:`Настаиваем на прошедшем факте → <b>did</b> + tell.`},
+ {q:`My bag isn't ___ to carry all my books.`,o:[`big enough`,`enough big`,`too big`],e:`прил. + <b>enough</b>.`},
+ {q:`She's ___ talented singer.`,o:[`such a`,`so`,`such`],e:`Исчисляемое в ед. ч. → <b>such a</b>.`},
+ {q:`My parents aren't strict at all — they're quite ___.`,o:[`soft`,`hard`,`well-behaved`],e:`Противоположность strict — <b>soft</b>.`},
+ {q:`You made ___ mistakes — just one or two.`,o:[`hardly any`,`a good deal of`,`none of`],e:`«Почти не было» → <b>hardly any</b>. <i>A good deal of</i> — только с неисчисляемыми, а после <i>none of</i> нужен определитель (the/my).`},
+ {q:`It was ___ hot that we stayed inside all day.`,o:[`so`,`such`,`such a`],e:`Одно прилагательное → <b>so</b> hot.`},
+ {q:`Kate ___ want to come, but she's ill.`,o:[`does`,`do`,`is`],e:`Контраст; she → <b>does</b> + want.`},
+ {q:`A chef usually wears ___ .`,o:[`an apron`,`a helmet`,`a snorkel`],e:`Повар носит <b>an apron</b> (фартук).`},
+ {q:`I've got ___ — I'll wear my grandma's old wig.`,o:[`hardly any time to make a costume`,`hardly no time to make a costume`,`not hardly any time to make a costume`],e:`<b>hardly any</b> без второго отрицания.`},
+ {q:`He was ___ by his grandparents in a small village.`,o:[`brought up`,`grown up`,`got ahead`],e:`Воспитывать ребёнка → <b>bring up</b>; в пассиве <i>was brought up</i>.`}
+]),'mix');
+
+/* ---------- tabs ---------- */
+const names=['1 Костюмы','2 Воспитание','3 Quantifiers','4 So / Such','5 do / did','6 Too / Enough','7 Финал'];
+const tabs=$('#tabs');
+names.forEach((n,i)=>{const b=el('button','tab',n);b.onclick=()=>go(i);tabs.append(b);});
+tabs.append(Object.assign(el('span','score'),{id:'score'}));
+function go(i){document.querySelectorAll('section').forEach((s,k)=>s.classList.toggle('active',k===i));
+  tabs.querySelectorAll('.tab').forEach((t,k)=>t.classList.toggle('active',k===i));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('section').forEach((s,i)=>{if(i<names.length-1){const b=el('button','next','Следующий раздел →');b.onclick=()=>go(i+1);s.append(b);}});
+go(0);upd();
+</script>
+</body>
+</html>
